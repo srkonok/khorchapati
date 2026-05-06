@@ -198,7 +198,13 @@ export class ReportsService {
       t => t.type === 'expense' && new Date(t.transaction_date) >= thirtyDaysAgo
     );
 
-    const opportunities = [];
+    const opportunities: Array<{
+      title_en: string;
+      title_bn: string;
+      description_en: string;
+      description_bn: string;
+      potential_saving: number;
+    }> = [];
 
     // 1. Check for high dining/eating out
     const diningExpenses = recentExpenses.filter(t => t.note?.toLowerCase().includes('restaurant') || t.note?.toLowerCase().includes('dining') || t.note?.toLowerCase().includes('food'));

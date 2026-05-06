@@ -23,10 +23,10 @@ pnpm-debug.log*
 !.yarn/versions
 
 # ─── NestJS / TypeScript build output ────────────────────────────────────────
-apps/api/dist/
-apps/api/build/
-apps/api/*.js.map
-apps/api/tsconfig.tsbuildinfo
+dist/
+build/
+*.js.map
+tsconfig.tsbuildinfo
 
 # ─── Next.js (admin panel) ───────────────────────────────────────────────────
 apps/admin/.next/

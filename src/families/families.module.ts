@@ -9,6 +9,6 @@ import { FamilyMember } from './entities/family-member.entity';
   imports: [TypeOrmModule.forFeature([Family, FamilyMember])],
   providers: [FamiliesService],
   controllers: [FamiliesController],
-  exports: [FamiliesService],
+  exports: [FamiliesService, TypeOrmModule],
 })
 export class FamiliesModule {}

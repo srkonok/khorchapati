@@ -179,6 +179,59 @@ let ReportsService = class ReportsService {
             salaries,
         };
     }
+    async getSavingOpportunities(familyId, userId) {
+        const transactions = await this.transactionsService.findByFamily(familyId, userId);
+        const now = new Date();
+        const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        const recentExpenses = transactions.filter(t => t.type === 'expense' && new Date(t.transaction_date) >= thirtyDaysAgo);
+        const opportunities = [];
+        const diningExpenses = recentExpenses.filter(t => t.note?.toLowerCase().includes('restaurant') || t.note?.toLowerCase().includes('dining') || t.note?.toLowerCase().includes('food'));
+        const totalDining = diningExpenses.reduce((s, t) => s + Number(t.amount), 0);
+        if (totalDining > 5000) {
+            opportunities.push({
+                title_en: 'High Dining Cost',
+                title_bn: 'বাইরে খাওয়ার খরচ বেশি',
+                description_en: `You spent BDT ${totalDining} on dining in the last 30 days. Cooking at home 2 more days a week could save you around BDT ${Math.round(totalDining * 0.3)}.`,
+                description_bn: `গত ৩০ দিনে আপনি বাইরে খাওয়ায় ${totalDining} টাকা খরচ করেছেন। সপ্তাহে ২ দিন বেশি বাসায় রান্না করলে প্রায় ${Math.round(totalDining * 0.3)} টাকা বাঁচতে পারে।`,
+                potential_saving: Math.round(totalDining * 0.3)
+            });
+        }
+        const rideExpenses = recentExpenses.filter(t => t.note?.toLowerCase().includes('uber') || t.note?.toLowerCase().includes('pathao') || t.note?.toLowerCase().includes('taxi'));
+        const totalRides = rideExpenses.reduce((s, t) => s + Number(t.amount), 0);
+        if (totalRides > 3000) {
+            opportunities.push({
+                title_en: 'High Ride-Sharing Cost',
+                title_bn: 'রাইড-শেয়ারিং খরচ বেশি',
+                description_en: `You spent BDT ${totalRides} on rides. Using public transport or carpooling could save you BDT ${Math.round(totalRides * 0.5)}.`,
+                description_bn: `আপনি রাইডে ${totalRides} টাকা খরচ করেছেন। পাবলিক ট্রান্সপোর্ট বা কারপুলিং করলে ${Math.round(totalRides * 0.5)} টাকা বাঁচতে পারে।`,
+                potential_saving: Math.round(totalRides * 0.5)
+            });
+        }
+        const largeExpenses = recentExpenses.filter(t => Number(t.amount) > 10000);
+        if (largeExpenses.length > 2) {
+            opportunities.push({
+                title_en: 'Frequent Large Purchases',
+                title_bn: 'ঘন ঘন বড় কেনাকাটা',
+                description_en: `You had ${largeExpenses.length} purchases over BDT 10,000 recently. Delaying non-essential large purchases can improve cashflow.`,
+                description_bn: `সম্প্রতি আপনার ১০,০০০ টাকার বেশি ${largeExpenses.length}টি কেনাকাটা হয়েছে। অপ্রয়োজনীয় বড় কেনাকাটা পিছিয়ে দিলে ক্যাশফ্লো ভালো থাকবে।`,
+                potential_saving: 5000
+            });
+        }
+        if (opportunities.length === 0) {
+            opportunities.push({
+                title_en: 'Great Financial Control',
+                title_bn: 'চমৎকার আর্থিক নিয়ন্ত্রণ',
+                description_en: 'Your recent spending patterns look optimized. Keep it up!',
+                description_bn: 'আপনার সাম্প্রতিক খরচের ধরন খুব ভালো। এভাবেই চালিয়ে যান!',
+                potential_saving: 0
+            });
+        }
+        return {
+            period: 'Last 30 Days',
+            opportunities,
+            total_potential_saving: opportunities.reduce((s, o) => s + o.potential_saving, 0)
+        };
+    }
     generateSavingTip(expense, income) {
         if (income === 0)
             return 'Track your income to get saving tips.';

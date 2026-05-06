@@ -40,6 +40,9 @@ let ReportsController = class ReportsController {
         const now = new Date();
         return this.reportsService.getStaffSalaryReport(familyId, month ? Number(month) : now.getMonth() + 1, year ? Number(year) : now.getFullYear(), req.user.id);
     }
+    getSavingOpportunities(familyId, req) {
+        return this.reportsService.getSavingOpportunities(familyId, req.user.id);
+    }
 };
 exports.ReportsController = ReportsController;
 __decorate([
@@ -89,6 +92,14 @@ __decorate([
     __metadata("design:paramtypes", [String, Number, Number, Object]),
     __metadata("design:returntype", void 0)
 ], ReportsController.prototype, "getStaffSalaryReport", null);
+__decorate([
+    (0, common_1.Get)('saving-opportunities/:familyId'),
+    __param(0, (0, common_1.Param)('familyId')),
+    __param(1, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", void 0)
+], ReportsController.prototype, "getSavingOpportunities", null);
 exports.ReportsController = ReportsController = __decorate([
     (0, common_1.Controller)('reports'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),

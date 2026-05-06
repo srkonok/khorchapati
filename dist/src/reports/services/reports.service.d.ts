@@ -76,5 +76,16 @@ export declare class ReportsService {
         total_pending: number;
         salaries: import("../../staff/entities/staff-salary.entity").StaffSalary[];
     }>;
+    getSavingOpportunities(familyId: string, userId: string): Promise<{
+        period: string;
+        opportunities: {
+            title_en: string;
+            title_bn: string;
+            description_en: string;
+            description_bn: string;
+            potential_saving: number;
+        }[];
+        total_potential_saving: number;
+    }>;
     private generateSavingTip;
 }

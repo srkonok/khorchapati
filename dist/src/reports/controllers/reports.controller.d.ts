@@ -70,4 +70,15 @@ export declare class ReportsController {
         total_pending: number;
         salaries: import("../../staff/entities/staff-salary.entity").StaffSalary[];
     }>;
+    getSavingOpportunities(familyId: string, req: any): Promise<{
+        period: string;
+        opportunities: {
+            title_en: string;
+            title_bn: string;
+            description_en: string;
+            description_bn: string;
+            potential_saving: number;
+        }[];
+        total_potential_saving: number;
+    }>;
 }

@@ -21,7 +21,7 @@ exports.FamiliesModule = FamiliesModule = __decorate([
         imports: [typeorm_1.TypeOrmModule.forFeature([family_entity_1.Family, family_member_entity_1.FamilyMember])],
         providers: [families_service_1.FamiliesService],
         controllers: [families_controller_1.FamiliesController],
-        exports: [families_service_1.FamiliesService],
+        exports: [families_service_1.FamiliesService, typeorm_1.TypeOrmModule],
     })
 ], FamiliesModule);
 //# sourceMappingURL=families.module.js.map
