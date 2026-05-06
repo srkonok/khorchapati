@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx nest *)",
+      "Bash(fuser -k 3000/tcp)",
+      "Bash(xargs -I {} bash -c 'echo \"=== {} ===\" && ls -1 {} 2>/dev/null')",
+      "Bash(cat)",
+      "Read(//tmp/**)",
+      "Bash(npm run *)",
+      "Bash(npm list *)",
+      "Bash(npm install *)"
+    ]
+  }
+}

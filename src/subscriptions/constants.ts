@@ -1,0 +1,57 @@
+export const PLAN_LIMITS = {
+  free: {
+    storage_bytes: 10 * 1024 * 1024,        // 10 MB
+    transactions_per_month: 30,
+    max_cars: 1,
+    max_staff: 1,
+    can_i_spend_per_month: 3,
+    ai_alerts: false,
+    staff_salary_calculator: false,
+    fuel_control: false,
+    monthly_report: false,
+  },
+  launch_pack: {
+    storage_bytes: 100 * 1024 * 1024,       // 100 MB
+    transactions_per_month: Infinity,
+    max_cars: Infinity,
+    max_staff: Infinity,
+    can_i_spend_per_month: Infinity,
+    ai_alerts: true,
+    staff_salary_calculator: true,
+    fuel_control: true,
+    monthly_report: true,
+  },
+  family_basic: {
+    storage_bytes: 100 * 1024 * 1024,
+    transactions_per_month: Infinity,
+    max_cars: Infinity,
+    max_staff: Infinity,
+    can_i_spend_per_month: Infinity,
+    ai_alerts: true,
+    staff_salary_calculator: true,
+    fuel_control: true,
+    monthly_report: true,
+  },
+  family_yearly: {
+    storage_bytes: 200 * 1024 * 1024,       // 200 MB
+    transactions_per_month: Infinity,
+    max_cars: Infinity,
+    max_staff: Infinity,
+    can_i_spend_per_month: Infinity,
+    ai_alerts: true,
+    staff_salary_calculator: true,
+    fuel_control: true,
+    monthly_report: true,
+  },
+  family_plus: {
+    storage_bytes: 500 * 1024 * 1024,
+    transactions_per_month: Infinity,
+    max_cars: Infinity,
+    max_staff: Infinity,
+    can_i_spend_per_month: Infinity,
+    ai_alerts: true,
+    staff_salary_calculator: true,
+    fuel_control: true,
+    monthly_report: true,
+  },
+} as const;

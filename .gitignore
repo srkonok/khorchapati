@@ -1,0 +1,116 @@
+# ─── Environment & Secrets ───────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ─── Node / npm / yarn / pnpm ────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.npm/
+.yarn/
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# ─── NestJS / TypeScript build output ────────────────────────────────────────
+apps/api/dist/
+apps/api/build/
+apps/api/*.js.map
+apps/api/tsconfig.tsbuildinfo
+
+# ─── Next.js (admin panel) ───────────────────────────────────────────────────
+apps/admin/.next/
+apps/admin/out/
+apps/admin/build/
+apps/admin/.turbo/
+
+# ─── Flutter / Dart (mobile app) ─────────────────────────────────────────────
+apps/mobile/.dart_tool/
+apps/mobile/.flutter-plugins
+apps/mobile/.flutter-plugins-dependencies
+apps/mobile/.packages
+apps/mobile/build/
+apps/mobile/ios/Pods/
+apps/mobile/ios/.symlinks/
+apps/mobile/ios/Flutter/Generated.xcconfig
+apps/mobile/ios/Flutter/flutter_export_environment.sh
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/android/key.properties
+apps/mobile/android/app/google-services.json
+apps/mobile/android/app/src/*/google-services.json
+apps/mobile/macos/Flutter/GeneratedPluginRegistrant.swift
+apps/mobile/linux/flutter/generated_plugin_registrant.cc
+apps/mobile/linux/flutter/generated_plugin_registrant.h
+apps/mobile/linux/flutter/generated_plugins.cmake
+apps/mobile/windows/flutter/generated_plugin_registrant.cc
+apps/mobile/windows/flutter/generated_plugin_registrant.h
+apps/mobile/windows/flutter/generated_plugins.cmake
+apps/mobile/pubspec.lock
+
+# ─── Docker ──────────────────────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ─── Database / local data ───────────────────────────────────────────────────
+*.sql.bak
+pgdata/
+postgres-data/
+.postgres/
+
+# ─── Uploads / local file storage ────────────────────────────────────────────
+uploads/
+storage/
+apps/api/uploads/
+apps/api/storage/
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# ─── OS generated ────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ─── IDEs & editors ──────────────────────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.fleet/
+.zed/
+
+# ─── Test & coverage ─────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+lcov.info
+test-results/
+playwright-report/
+apps/api/test/coverage/
+
+# ─── Misc scratch / temp ─────────────────────────────────────────────────────
+apps/api/scratch/
+tmp/
+temp/
+.cache/
+.eslintcache
+.stylelintcache
