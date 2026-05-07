@@ -8,7 +8,17 @@
       "Read(//tmp/**)",
       "Bash(npm run *)",
       "Bash(npm list *)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Bash(npx jest *)",
+      "Bash(node -e ' *)",
+      "Bash(cp /tmp/mock-test.spec.ts /home/konok/Konok/Project/khorchapati/src/mock-probe.spec.ts *)",
+      "Bash(sed -i \"s|\\\\.post\\('/auth/|.post\\('/v1/auth/|g; s|\\\\.get\\('/auth/|.get\\('/v1/auth/|g; s|\\\\.patch\\('/auth/|.patch\\('/v1/auth/|g\" /home/konok/Konok/Project/khorchapati/src/auth/auth.controller.spec.ts)",
+      "Bash(sed -i \"s|\\\\.post\\('/families'|.post\\('/v1/families'|g; s|\\\\.get\\('/families'|.get\\('/v1/families'|g; s|\\\\.patch\\('/families/|.patch\\('/v1/families/|g; s|\\\\.delete\\('/families/|.delete\\('/v1/families/|g; s|\\\\.post\\(\\\\`/families/|.post\\(\\\\`/v1/families/|g; s|\\\\.get\\(\\\\`/families/|.get\\(\\\\`/v1/families/|g; s|\\\\.patch\\(\\\\`/families/|.patch\\(\\\\`/v1/families/|g; s|\\\\.delete\\(\\\\`/families/|.delete\\(\\\\`/v1/families/|g\" /home/konok/Konok/Project/khorchapati/src/families/families.controller.spec.ts)",
+      "Bash(sed -i \"s|\\\\.post\\('/wallets'|.post\\('/v1/wallets'|g; s|\\\\.get\\('/wallets/|.get\\('/v1/wallets/|g; s|\\\\.patch\\('/wallets/|.patch\\('/v1/wallets/|g; s|\\\\.delete\\('/wallets/|.delete\\('/v1/wallets/|g; s|\\\\.get\\(\\\\`/wallets/|.get\\(\\\\`/v1/wallets/|g; s|\\\\.patch\\(\\\\`/wallets/|.patch\\(\\\\`/v1/wallets/|g; s|\\\\.delete\\(\\\\`/wallets/|.delete\\(\\\\`/v1/wallets/|g\" /home/konok/Konok/Project/khorchapati/src/wallets/wallets.controller.spec.ts)",
+      "Bash(sed -i \"s|\\\\.post\\('/transactions'|.post\\('/v1/transactions'|g; s|\\\\.get\\('/transactions/|.get\\('/v1/transactions/|g; s|\\\\.patch\\('/transactions/|.patch\\('/v1/transactions/|g; s|\\\\.delete\\('/transactions/|.delete\\('/v1/transactions/|g; s|\\\\.get\\(\\\\`/transactions/|.get\\(\\\\`/v1/transactions/|g; s|\\\\.patch\\(\\\\`/transactions/|.patch\\(\\\\`/v1/transactions/|g; s|\\\\.delete\\(\\\\`/transactions/|.delete\\(\\\\`/v1/transactions/|g\" /home/konok/Konok/Project/khorchapati/src/transactions/transactions.controller.spec.ts)"
+    ],
+    "additionalDirectories": [
+      "/tmp"
     ]
   }
 }

@@ -1,7 +1,8 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Version, VERSION_NEUTRAL } from '@nestjs/common';
 import { AppService } from './app.service';
 
 @Controller()
+@Version(VERSION_NEUTRAL)
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
